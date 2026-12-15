@@ -1,6 +1,6 @@
 # VOLTAIR – Robot minisumo autónomo
 
-![VOLTAIR](Voltair.jpeg)
+<img src="logo.png" alt="Logo VOLTAIR" width="200">
 
 Robot de minisumo autónomo diseñado y construido para la categoría **Mini** de la normativa de lucha de sumo de [OSHWDem](https://rules.oshwdem.org/loita_sumo_es), dentro de la asignatura de **Electrotecnia** (2º curso).
 
