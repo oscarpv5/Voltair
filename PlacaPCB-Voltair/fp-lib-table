@@ -1,0 +1,3 @@
+(fp_lib_table
+  (lib (name "voltair")(type "KiCad")(uri "${KIPRJMOD}/voltair.pretty")(options "")(descr "Huellas Voltair"))
+)
