@@ -265,8 +265,14 @@ void setup() {
     }
     tof[i].setTimeout(200);
     ok[i] = tof[i].init();
-    if (ok[i]) { tof[i].setAddress(0x30 + i); tof[i].startContinuous(); }
-    Serial.printf("Sensor %s: %s\n", NOMBRE[i], ok[i] ? "OK" : "FALLO");
+    if (ok[i]) {
+      tof[i].setAddress(0x30 + i);
+      // modo largo alcance: ve mejor objetos oscuros (robots negros)
+      tof[i].setSignalRateLimit(0.1);
+      tof[i].setVcselPulsePeriod(VL53L0X::VcselPeriodPreRange, 18);
+      tof[i].setVcselPulsePeriod(VL53L0X::VcselPeriodFinalRange, 14);
+      tof[i].startContinuous();
+    }    Serial.printf("Sensor %s: %s\n", NOMBRE[i], ok[i] ? "OK" : "FALLO");
   }
 
   IrReceiver.begin(IR_PIN, DISABLE_LED_FEEDBACK);
